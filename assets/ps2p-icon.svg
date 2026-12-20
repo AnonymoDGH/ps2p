@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 96 96" role="img" aria-labelledby="title"><title id="title">PS2P controller and screen icon</title>
-<path d="M26 25H70Q76 25 76 31V53M20 53V31Q20 25 26 25" fill="none" stroke="#B57413" stroke-width="5" stroke-linecap="round"/>
-<path d="M36 19H60" fill="none" stroke="#DB930F" stroke-width="3" stroke-linecap="round"/>
-<path d="M30 50H66Q74 50 77 59L82 71Q85 80 77 82Q73 83 69 79L62 73H34L27 79Q23 83 19 82Q11 80 14 71L19 59Q22 50 30 50Z" fill="#EFB32F" stroke="#75440D" stroke-width="2.1"/>
-<path d="M29 57V69M23 63H35" stroke="#89510D" stroke-width="4" stroke-linecap="round"/>
-<circle cx="65" cy="60" r="3" fill="#B87510"/><circle cx="72" cy="66" r="3" fill="#B87510"/>
-<path d="M44 32L55 38L44 44Z" fill="#E9A722"/></svg>
+<defs><linearGradient id="gold-metal" x1="0" y1="0" x2="0.16" y2="1"><stop offset="0" stop-color="#82643A"/><stop offset="0.08" stop-color="#C1A571"/><stop offset="0.17" stop-color="#EFE0B8"/><stop offset="0.27" stop-color="#D5BD86"/><stop offset="0.4" stop-color="#A28250"/><stop offset="0.48" stop-color="#765936"/><stop offset="0.54" stop-color="#A1804E"/><stop offset="0.61" stop-color="#E5CFA0"/><stop offset="0.73" stop-color="#C5A773"/><stop offset="0.87" stop-color="#9C7948"/><stop offset="1" stop-color="#695033"/></linearGradient><linearGradient id="gold-cast" x1="0" y1="0" x2="0.16" y2="1"><stop offset="0" stop-color="#D5B982"/><stop offset="0.19" stop-color="#EFE0BB"/><stop offset="0.43" stop-color="#B6955D"/><stop offset="0.64" stop-color="#916F42"/><stop offset="0.85" stop-color="#BA9A64"/><stop offset="1" stop-color="#6F5331"/></linearGradient></defs>
+
+<path d="M26 25H70Q76 25 76 31V53M20 53V31Q20 25 26 25" fill="none" stroke="url(#gold-metal)" stroke-width="5" stroke-linecap="round"/>
+<path d="M36 19H60" fill="none" stroke="#B1905C" stroke-width="3" stroke-linecap="round"/>
+<path d="M30 50H66Q74 50 77 59L82 71Q85 80 77 82Q73 83 69 79L62 73H34L27 79Q23 83 19 82Q11 80 14 71L19 59Q22 50 30 50Z" fill="url(#gold-cast)" stroke="#503B25" stroke-width="2.1"/>
+<path d="M29 57V69M23 63H35" stroke="#654927" stroke-width="4" stroke-linecap="round"/>
+<circle cx="65" cy="60" r="3" fill="#694825"/><circle cx="72" cy="66" r="3" fill="#694825"/>
+<path d="M44 32L55 38L44 44Z" fill="#CFB17B"/></svg>
