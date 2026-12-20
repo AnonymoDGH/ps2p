@@ -1,50 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="272" viewBox="0 0 960 272" role="img" aria-labelledby="title desc">
-  <title id="title">PS2P Remote Play</title>
-  <desc id="desc">An original geometric PS2P wordmark beside a folded signal icon, in cyan and amber on midnight blue.</desc>
-  <rect x="2" y="2" width="956" height="268" rx="34" fill="#101b2e" stroke="#344965" stroke-width="2"/>
-  <path d="M249 45v182" stroke="#334866" stroke-width="1.5"/>
-
-  <g transform="translate(47 47) scale(.6953125)">
-    <rect x="4" y="4" width="248" height="248" rx="52" fill="#14233a" stroke="#415a77" stroke-width="3"/>
-    <path fill="#76f1dc" d="M48 89 75 64H130L179 112 131 159H86L72 173H148V194H48V166L78 137H123L149 112 121 86H84L64 104Z"/>
-    <path fill="#54c8ee" d="M149 112H179L131 159H86L72 173H148V194H48V166L78 137H123Z"/>
-    <circle cx="203" cy="112" r="10" fill="#ffbe72"/>
-  </g>
-
-  <g fill="#eff7ff" transform="translate(290 62) scale(1.085)">
-    <path fill-rule="evenodd" d="M0 0H63L83 19V46L64 66H22V96H0ZM22 20V46H55L62 39V27L55 20Z"/>
-    <path transform="translate(103)" d="M86 0H19L0 20V44L17 61H59L65 67V71L60 76H4V96H68L87 77V53L70 38H28L22 32V27L28 21H72Z"/>
-    <path fill="#76f1dc" transform="translate(209)" d="M0 15 17 0H62L86 23V42L29 76H86V96H0V75L63 38V29L54 21H25L13 31Z"/>
-    <path fill-rule="evenodd" transform="translate(315)" d="M0 0H63L83 19V46L64 66H22V96H0ZM22 20V46H55L62 39V27L55 20Z"/>
-  </g>
-
-  <path d="M291 189h432" stroke="#405977" stroke-width="1.5"/>
-  <path d="M291 189h37" stroke="#68e7dc" stroke-width="2"/>
-
-  <g transform="translate(291 208) scale(1.55)" fill="none" stroke="#c5daed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 12V0H6L8 2V4L6 6H0M4 6L8 12"/>
-    <path transform="translate(14)" d="M8 0H0V12H8M0 6H6"/>
-    <path transform="translate(28)" d="M0 12V0L5 6 10 0V12"/>
-    <path transform="translate(44)" d="M2 0H6L8 2V10L6 12H2L0 10V2Z"/>
-    <path transform="translate(58)" d="M0 0H10M5 0V12"/>
-    <path transform="translate(74)" d="M8 0H0V12H8M0 6H6"/>
-    <path transform="translate(94)" d="M0 12V0H6L8 2V4L6 6H0"/>
-    <path transform="translate(108)" d="M0 0V12H8"/>
-    <path transform="translate(122)" d="M0 12 4 0H6L10 12M2 8H8"/>
-    <path transform="translate(138)" d="M0 0 5 6 10 0M5 6V12"/>
-  </g>
-
-  <g fill="none" stroke="#4b728c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M772 81h28l31 31h70"/>
-    <path d="M779 134h28l21 21h49"/>
-    <path d="M769 207h40l31-31h61"/>
-    <path d="M864 79h35m-22 120h24" opacity=".48"/>
-  </g>
-  <g fill="#0f192c" stroke="#648e9f" stroke-width="2">
-    <circle cx="771" cy="81" r="3.8"/>
-    <circle cx="769" cy="207" r="3.8"/>
-    <circle cx="901" cy="176" r="3.8"/>
-  </g>
-  <circle cx="900" cy="112" r="5" fill="#ffbe72"/>
-  <circle cx="877" cy="155" r="4" fill="#6be9dd"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title"><title id="title">PS2P - Remote Play</title>
+<rect width="1200" height="340" rx="24" fill="#F5E8CF"/><path d="M24 314H1176" stroke="#AD402A" stroke-width="4"/>
+<path d="M940 1V313" stroke="#C9AF8E" stroke-width="2" stroke-dasharray="6 7"/>
+<g transform="translate(55 55) scale(2.26)"><rect x="2" y="2" width="92" height="92" rx="20" fill="#AD402A"/>
+<path d="M26 25H70Q76 25 76 31V53M20 53V31Q20 25 26 25" fill="none" stroke="#F8EBD5" stroke-width="5" stroke-linecap="round"/>
+<path d="M36 19H60" fill="none" stroke="#F8EBD5" stroke-width="3" stroke-linecap="round"/>
+<path d="M30 50H66Q74 50 77 59L82 71Q85 80 77 82Q73 83 69 79L62 73H34L27 79Q23 83 19 82Q11 80 14 71L19 59Q22 50 30 50Z" fill="#F8EBD5"/>
+<path d="M29 57V69M23 63H35" stroke="#672B22" stroke-width="4" stroke-linecap="round"/>
+<circle cx="65" cy="60" r="3" fill="#AD402A"/><circle cx="72" cy="66" r="3" fill="#AD402A"/>
+<path d="M44 32L55 38L44 44Z" fill="#F8EBD5"/></g>
+<g transform="translate(338 88)" fill="none" stroke="#2E221D" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 101V1H52C75 1 86 13 86 33S73 63 52 63H0"/>
+<path d="M193 14C184 5 168 1 151 1 127 1 112 11 112 28 112 46 129 50 151 54 176 58 195 64 195 81 195 99 175 108 151 108 132 108 116 103 103 94"/>
+<path d="M225 20C235 8 252 1 269 1 295 1 307 13 307 31 307 48 286 61 272 71L224 104H309"/>
+<path d="M343 101V1H395C418 1 429 13 429 33S416 63 395 63H343"/>
+</g>
+<path d="M339 232H766" stroke="#AD402A" stroke-width="3"/>
+<g transform="translate(338 254) scale(2.1)" stroke="#672B22" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8V0H5L7 2V3L5 5H1M5 5L8 8" transform="translate(0 0)"/><path d="M7 0H1V8H7M1 4H6" transform="translate(12 0)"/><path d="M1 8V0L4.5 4 8 0V8" transform="translate(24 0)"/><path d="M3 0H6L8 2V6L6 8H3L1 6V2Z" transform="translate(36 0)"/><path d="M0 0H8M4 0V8" transform="translate(48 0)"/><path d="M7 0H1V8H7M1 4H6" transform="translate(60 0)"/><path d="M1 8V0H5L7 2V3L5 5H1" transform="translate(79 0)"/><path d="M1 0V8H8" transform="translate(91 0)"/><path d="M1 8V2L3 0H6L8 2V8M1 5H8" transform="translate(103 0)"/><path d="M0 0L4 4 8 0M4 4V8" transform="translate(115 0)"/></g>
+<g transform="translate(985 79)" stroke="#AD402A" fill="none" stroke-width="6" stroke-linecap="round"><path d="M0 44V11Q0 0 11 0H131Q142 0 142 11V44M0 56V74Q0 85 11 85H131Q142 85 142 74V56M42 106H100M71 86V106"/><path d="M61 26L86 43 61 60Z" fill="#AD402A" stroke="none"/></g>
+<g transform="translate(1014 215) scale(1.8)" stroke="#672B22" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 0V8M8 0V8M1 4H8" transform="translate(0 0)"/><path d="M3 0H6L8 2V6L6 8H3L1 6V2Z" transform="translate(12 0)"/><path d="M8 0H2L1 1V3L2 4H7L8 5V7L7 8H1" transform="translate(24 0)"/><path d="M0 0H8M4 0V8" transform="translate(36 0)"/></g>
+<g transform="translate(1027 252) scale(1.7)" stroke="#672B22" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8V0H5L7 2V3L5 5H1" transform="translate(0 0)"/><path d="M8 0H2L1 1V3L2 4H7L8 5V7L7 8H1" transform="translate(12 0)"/><path d="M1 2L3 0H6L8 2V3L1 8H8" transform="translate(24 0)"/></g>
+<path d="M994 231H1118" stroke="#C9AF8E" stroke-width="2"/>
 </svg>

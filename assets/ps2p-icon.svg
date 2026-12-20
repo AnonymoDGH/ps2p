@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
-  <title id="title">PS2P icon</title>
-  <desc id="desc">A cyan number two folds into a forward arrow, ending at an amber signal node.</desc>
-  <rect x="4" y="4" width="248" height="248" rx="52" fill="#14233a" stroke="#415a77" stroke-width="3"/>
-  <path fill="#76f1dc" d="M48 89 75 64H130L179 112 131 159H86L72 173H148V194H48V166L78 137H123L149 112 121 86H84L64 104Z"/>
-  <path fill="#54c8ee" d="M149 112H179L131 159H86L72 173H148V194H48V166L78 137H123Z"/>
-  <circle cx="203" cy="112" r="10" fill="#ffbe72"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 96 96" role="img" aria-labelledby="title"><title id="title">PS2P controller and screen icon</title><rect x="2" y="2" width="92" height="92" rx="20" fill="#AD402A"/>
+<path d="M26 25H70Q76 25 76 31V53M20 53V31Q20 25 26 25" fill="none" stroke="#F8EBD5" stroke-width="5" stroke-linecap="round"/>
+<path d="M36 19H60" fill="none" stroke="#F8EBD5" stroke-width="3" stroke-linecap="round"/>
+<path d="M30 50H66Q74 50 77 59L82 71Q85 80 77 82Q73 83 69 79L62 73H34L27 79Q23 83 19 82Q11 80 14 71L19 59Q22 50 30 50Z" fill="#F8EBD5"/>
+<path d="M29 57V69M23 63H35" stroke="#672B22" stroke-width="4" stroke-linecap="round"/>
+<circle cx="65" cy="60" r="3" fill="#AD402A"/><circle cx="72" cy="66" r="3" fill="#AD402A"/>
+<path d="M44 32L55 38L44 44Z" fill="#F8EBD5"/></svg>
