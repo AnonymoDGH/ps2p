@@ -23,6 +23,7 @@ class RemoteLive:
         self.current = b""
         self.offset = 0
         self.lock = threading.Lock()
+        self.capture_lock = threading.Lock()
         self.closed = False
         self.ended = False
         self.started = time.time()
@@ -43,11 +44,17 @@ class RemoteLive:
         threading.Thread(target=self.reader, daemon=True).start()
 
     def exact(self, n):
+        if n == 0:
+            return b""
+        pack = self.pack
+        if pack is None or pack.stdout is None:
+            raise EOFError("psvpack no está disponible")
+        pipe = pack.stdout
         data = bytearray()
         while len(data) < n:
-            part = self.pack.stdout.read(n)
+            part = pipe.read(n - len(data))
             if not part:
-                raise EOFError
+                raise EOFError(f"Flujo PSV incompleto: {len(data)}/{n} bytes")
             data.extend(part)
         return bytes(data)
 
@@ -55,31 +62,39 @@ class RemoteLive:
         a = self.args
         fps = str(a.fps)
         rate = str(a.rate)
-        self.ffmpeg = subprocess.Popen(
-            [
-                "ffmpeg", "-hide_banner", "-loglevel", "error",
-                "-f", "x11grab", "-framerate", fps,
-            "-draw_mouse", "0",
-                "-video_size", a.size, "-i", a.display,
-                "-an",
-                "-vf",
-                "scale=1280:720:flags=bilinear:out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                "-c:v", "mpeg2video", "-threads", "1",
-                "-bf", "0", "-g", str(a.fps * 10), "-dc", "10",
-                "-b:v", rate, "-maxrate", rate,
-                "-bufsize", str(max(250000, int(rate) // 4)),
-                "-flags", "+low_delay", "-flush_packets", "1",
-                "-f", "mpeg2video", "-"
-            ],
-            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0
-        )
-        self.pack = subprocess.Popen(
-            ["./tools/psvpack", "-", "-", fps, "1"],
-            cwd=ROOT, stdin=self.ffmpeg.stdout,
-            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-            bufsize=0
-        )
-        self.ffmpeg.stdout.close()
+        with self.capture_lock:
+            if self.closed:
+                return False
+            try:
+                self.ffmpeg = subprocess.Popen(
+                    [
+                        "ffmpeg", "-hide_banner", "-loglevel", "error",
+                        "-f", "x11grab", "-framerate", fps,
+                        "-draw_mouse", "0",
+                        "-video_size", a.size, "-i", a.display,
+                        "-an",
+                        "-vf",
+                        "scale=1280:720:flags=bilinear:out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                        "-c:v", "mpeg2video", "-threads", "1",
+                        "-bf", "0", "-g", str(a.fps * 10), "-dc", "10",
+                        "-b:v", rate, "-maxrate", rate,
+                        "-bufsize", str(max(250000, int(rate) // 4)),
+                        "-flags", "+low_delay", "-flush_packets", "1",
+                        "-f", "mpeg2video", "-"
+                    ],
+                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0
+                )
+                self.pack = subprocess.Popen(
+                    ["./tools/psvpack", "-", "-", fps, "1"],
+                    cwd=ROOT, stdin=self.ffmpeg.stdout,
+                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                    bufsize=0
+                )
+                self.ffmpeg.stdout.close()
+            except (OSError, ValueError):
+                self._stop_capture_locked()
+                raise
+            return True
 
     def start_audio(self):
         self.audio_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -176,15 +191,34 @@ class RemoteLive:
                 pass
 
     def stop_capture(self):
-        for proc in (self.pack, self.ffmpeg):
-            if proc and proc.poll() is None:
-                proc.terminate()
-        for proc in (self.pack, self.ffmpeg):
-            if proc:
+        with self.capture_lock:
+            self._stop_capture_locked()
+
+    def _stop_capture_locked(self):
+        # A disconnect and the reader's finally block may both stop capture.
+        # Clear the handles while holding the lock so only one reaps each pair.
+        processes = (self.pack, self.ffmpeg)
+        self.pack = self.ffmpeg = None
+        for proc in processes:
+            if proc is not None and proc.poll() is None:
                 try:
-                    proc.wait(timeout=1)
-                except subprocess.TimeoutExpired:
+                    proc.terminate()
+                except ProcessLookupError:
+                    pass
+        for proc in processes:
+            if proc is None:
+                continue
+            try:
+                proc.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                try:
                     proc.kill()
+                except ProcessLookupError:
+                    pass
+                proc.wait()
+            finally:
+                if proc.stdout is not None:
+                    proc.stdout.close()
 
     def reader(self):
         self.vwait = 0
@@ -192,7 +226,8 @@ class RemoteLive:
         while not self.closed:
             late = False
             try:
-                self.start_capture()
+                if not self.start_capture():
+                    break
                 # Audio pausado para mantener separado el flujo PSV.
                 stream_header = self.exact(64)
                 if not stream_header.startswith(b'psv '):

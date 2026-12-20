@@ -35,9 +35,10 @@
 #include <fcntl.h>
 #include <io.h>
 #define read _read
-typedef int ssize_t;
+typedef int input_read_result;
 #else
 #include <unistd.h>
+typedef ssize_t input_read_result;
 #endif
 
 static uint8_t *B;
@@ -69,7 +70,7 @@ static unsigned get(int n) { unsigned v = n ? peek(n) : 0; pos += n; return v; }
 static int fill(void) // streaming: more from stdin; 0 at its end
 {
 	if (N + 65536 > bcap) B = realloc(B, bcap = bcap ? bcap * 2 : 1 << 20);
-	ssize_t r = read(0, B + N, 65536);
+	input_read_result r = read(0, B + N, 65536);
 	if (r <= 0) return 0;
 	N += r;
 	return 1;
