@@ -116,3 +116,5 @@ En Windows con MinGW puedes construir el empaquetador y ejecutar las pruebas con
 ## Créditos y licencias
 
 PS2P fue compartido por su autor en [Proyecto PS2P](https://github.com/AnonymoDGH/stim-link/issues/1). El [README original del paquete](README-LEEME.txt) se conserva como referencia histórica. Se mantienen la [licencia MIT de `source/`](source/LICENSE) y los avisos de cada componente; la licencia MIT no se extiende automáticamente a todo lo incluido.
+
+El decodificador PSV conserva la atribución de libmpeg de PS2SDK (Eugene Plotnikov, 2006–2007) y la [Academic Free License 2.0](source/LICENSE-AFL-2.0.txt). El código original de PS2SDK está disponible en [su repositorio](https://github.com/ps2dev/ps2sdk).
