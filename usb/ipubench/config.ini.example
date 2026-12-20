@@ -1,0 +1,6 @@
+; Copiar como config.ini dentro de ipubench en el USB.
+[red]
+ip = dhcp
+
+[link]
+servidor = 192.168.1.100
