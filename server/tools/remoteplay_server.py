@@ -2,7 +2,7 @@
 """Servidor Linux de vídeo en directo para NULD-AV / RemotePlay."""
 import argparse
 import os
-import signal
+import shutil
 import socket
 import collections
 import struct
@@ -14,6 +14,83 @@ from pathlib import Path
 import fastsrv
 
 ROOT = Path(__file__).resolve().parent.parent
+# The PS2 player in source/src/nav.c accepts only this encoded size.
+PS2_OUTPUT_SIZE = "1280x720"
+MAX_INT = 2**31 - 1
+
+
+def positive_int(value):
+    try:
+        result = int(value)
+    except ValueError:
+        result = 0
+    if not 1 <= result <= MAX_INT:
+        raise argparse.ArgumentTypeError("debe ser un entero positivo de 32 bits")
+    return result
+
+
+def capture_size(value):
+    width, separator, height = value.lower().partition("x")
+    if separator and width.isascii() and height.isascii() and width.isdigit() and height.isdigit():
+        try:
+            return f"{positive_int(width)}x{positive_int(height)}"
+        except argparse.ArgumentTypeError:
+            pass
+    raise argparse.ArgumentTypeError("usa ANCHOxALTO con dimensiones positivas (ejemplo: 640x480)")
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--display", default=":0.0")
+    parser.add_argument("--audio-source", default="auto_null.monitor",
+                        help="fuente PulseAudio/PipeWire para capturar el sonido")
+    parser.add_argument("--size", "--capture-size", dest="size", default="640x480", type=capture_size,
+                        help=f"tamaño de captura X11; la salida a PS2 sigue fija en {PS2_OUTPUT_SIZE}")
+    parser.add_argument("--fps", type=positive_int, default=10,
+                        help="cuadros por segundo solicitados (predeterminado: 10)")
+    parser.add_argument("--rate", type=positive_int, default=1500000,
+                        help="bitrate de vídeo en bits/s (predeterminado: 1500000)")
+    parser.add_argument("--keyframe-seconds", type=positive_int, default=10,
+                        help="duración nominal del GOP en segundos (predeterminado: 10)")
+    parser.add_argument("--check", action="store_true",
+                        help="muestra los ajustes y detecta FFmpeg/psvpack sin iniciar el servidor")
+    args = parser.parse_args(argv)
+    if args.fps * args.keyframe_seconds > MAX_INT:
+        parser.error("--fps multiplicado por --keyframe-seconds excede el rango del GOP")
+    return args
+
+
+def video_capture_command(args):
+    fps = str(args.fps)
+    rate = str(args.rate)
+    scale = PS2_OUTPUT_SIZE.replace("x", ":")
+    return [
+        "ffmpeg", "-hide_banner", "-loglevel", "error",
+        "-f", "x11grab", "-framerate", fps, "-draw_mouse", "0",
+        "-video_size", args.size, "-i", args.display, "-an", "-vf",
+        f"scale={scale}:flags=bilinear:out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        "-c:v", "mpeg2video", "-threads", "1",
+        "-bf", "0", "-g", str(args.fps * args.keyframe_seconds), "-dc", "10",
+        "-b:v", rate, "-maxrate", rate, "-bufsize", str(max(250000, args.rate // 4)),
+        "-flags", "+low_delay", "-flush_packets", "1", "-f", "mpeg2video", "-",
+    ]
+
+
+def missing_host_tools():
+    missing = []
+    if not shutil.which("ffmpeg"):
+        missing.append("FFmpeg en PATH")
+    pack = ROOT / "tools" / "psvpack"
+    if not pack.is_file() or not os.access(pack, os.X_OK):
+        missing.append("tools/psvpack compilado y ejecutable")
+    return missing
+
+
+def describe_video(args):
+    return (
+        f"pantalla {args.display}, captura {args.size}, salida {PS2_OUTPUT_SIZE}, "
+        f"{args.fps} FPS, {args.rate} bit/s, GOP {args.fps * args.keyframe_seconds} cuadros"
+    )
 
 
 class RemoteLive:
@@ -59,29 +136,13 @@ class RemoteLive:
         return bytes(data)
 
     def start_capture(self):
-        a = self.args
-        fps = str(a.fps)
-        rate = str(a.rate)
+        fps = str(self.args.fps)
         with self.capture_lock:
             if self.closed:
                 return False
             try:
                 self.ffmpeg = subprocess.Popen(
-                    [
-                        "ffmpeg", "-hide_banner", "-loglevel", "error",
-                        "-f", "x11grab", "-framerate", fps,
-                        "-draw_mouse", "0",
-                        "-video_size", a.size, "-i", a.display,
-                        "-an",
-                        "-vf",
-                        "scale=1280:720:flags=bilinear:out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                        "-c:v", "mpeg2video", "-threads", "1",
-                        "-bf", "0", "-g", str(a.fps * 10), "-dc", "10",
-                        "-b:v", rate, "-maxrate", rate,
-                        "-bufsize", str(max(250000, int(rate) // 4)),
-                        "-flags", "+low_delay", "-flush_packets", "1",
-                        "-f", "mpeg2video", "-"
-                    ],
+                    video_capture_command(self.args),
                     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0
                 )
                 self.pack = subprocess.Popen(
@@ -306,29 +367,25 @@ class RemoteSession:
         self.stream.close()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--display", default=":0.0")
-    parser.add_argument("--audio-source", default="auto_null.monitor",
-                        help="fuente PulseAudio/PipeWire para capturar el sonido")
+def main(argv=None):
+    args = parse_args(argv)
+    missing = missing_host_tools()
+    if args.check:
+        print("RemotePlay:", describe_video(args))
+        if missing:
+            print("Falta:", "; ".join(missing))
+        else:
+            print("FFmpeg y tools/psvpack disponibles.")
+        print("No se inició la captura ni la red; no se verificaron X11, audio ni PS2.")
+        return int(bool(missing))
 
-    parser.add_argument("--size", default="640x480")
-    parser.add_argument("--fps", type=int, default=10)
-    parser.add_argument("--rate", default="1500000",
-                        help="bitrate de vídeo en bits/s; predeterminado 1.5 Mbit/s")
-    args = parser.parse_args()
+    if missing:
+        raise SystemExit("No se inició el servidor. Falta: " + "; ".join(missing))
 
-    if not (ROOT / "tools/psvpack").exists():
-        raise SystemExit("No encuentro tools/psvpack; no se ha iniciado el servidor.")
-
-    print(
-        f"RemotePlay Linux listo: pantalla {args.display}, "
-        f"{args.size}, {args.fps} FPS, UDP 8091",
-        flush=True
-    )
+    print(f"RemotePlay Linux listo: {describe_video(args)}, UDP 8091", flush=True)
     fastsrv.serve(8091, lambda what: RemoteSession(args), "remoteplay")
     threading.Event().wait()
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
