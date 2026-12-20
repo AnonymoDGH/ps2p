@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">PS2P icon</title>
+  <desc id="desc">A cyan number two folds into a forward arrow, ending at an amber signal node.</desc>
+  <rect x="4" y="4" width="248" height="248" rx="52" fill="#14233a" stroke="#415a77" stroke-width="3"/>
+  <path fill="#76f1dc" d="M48 89 75 64H130L179 112 131 159H86L72 173H148V194H48V166L78 137H123L149 112 121 86H84L64 104Z"/>
+  <path fill="#54c8ee" d="M149 112H179L131 159H86L72 173H148V194H48V166L78 137H123Z"/>
+  <circle cx="203" cy="112" r="10" fill="#ffbe72"/>
+</svg>
